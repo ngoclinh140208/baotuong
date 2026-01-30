@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo tường PTDTNT tỉnh Lạng Sơn</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #FFE6EF 0%, #FFF5F9 100%);
+  color: #333;
+  line-height: 1.6;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Trang trí nền */
+.bg-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.bg-decoration::before,
+.bg-decoration::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+
+.bg-decoration::before {
+  width: 300px;
+  height: 300px;
+  background: #FF4081;
+  top: 10%;
+  left: -100px;
+}
+
+.bg-decoration::after {
+  width: 200px;
+  height: 200px;
+  background: #FF80AB;
+  bottom: 10%;
+  right: -80px;
+}
+
+/* Header */
+header {
+  background: linear-gradient(to right, #D81B60, #EC407A);
+  color: white;
+  text-align: center;
+  padding: 25px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+  border-bottom: 8px double #FF80AB;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Menu */
+.menu-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: #D81B60;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1001;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+}
+
+.menu-toggle:hover {
+  background: #EC407A;
+  transform: scale(1.05);
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 300px;
+  height: 100%;
+  background: white;
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+  padding: 80px 20px 20px;
+  z-index: 1000;
+  transition: all 0.4s;
+  overflow-y: auto;
+  border-right: 3px solid #FF80AB;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.sidebar h3 {
+  color: #D81B60;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #FF80AB;
+  font-size: 1.5rem;
+}
+
+.sidebar-menu {
+  list-style: none;
+}
+
+.sidebar-menu li {
+  margin-bottom: 12px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  background: #FFF5F9;
+  color: #333;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s;
+  font-weight: 500;
+  border-left: 4px solid #FF80AB;
+}
+
+.sidebar-menu a i {
+  margin-right: 12px;
+  color: #D81B60;
+  font-size: 1.2rem;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+  background: #FFE6EF;
+  color: #D81B60;
+  transform: translateX(5px);
+}
+
+/* Main content */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* Page */
+.page {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Khung báo tường */
+.frame {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 12px double #FF80AB;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+  background-image: 
+    linear-gradient(white, white),
+    repeating-linear-gradient(45deg, #FFE6EF 0px, #FFE6EF 2px, transparent 2px, transparent 8px);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.frame::before {
+  content: "🌸 🌺 🌸";
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.8rem;
+  opacity: 0.3;
+}
+
+/* Mục lục */
+.toc {
+  background: #FFF5F9;
+  border-left: 5px solid #D81B60;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 25px 0;
+  border: 2px solid #FFCCDD;
+}
+
+.toc h3 {
+  color: #D81B60;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.toc h3 i {
+  margin-right: 10px;
+}
+
+.toc-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.toc-links a {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background: white;
+  border-radius: 6px;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1px solid #FFE6EF;
+}
+
+.toc-links a i {
+  margin-right: 10px;
+  color: #D81B60;
+}
+
+.toc-links a:hover {
+  background: #FFE6EF;
+  color: #D81B60;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Tiêu đề section */
+.section-title {
+  color: #D81B60;
+  margin: 30px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #FF80AB;
+  display: flex;
+  align-items: center;
+}
+
+.section-title i {
+  margin-right: 10px;
+  font-size: 1.8rem;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.gallery-item {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+  border: 2px solid #FFE6EF;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  border-color: #FF80AB;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item p {
+  padding: 15px;
+  background: white;
+  font-style: italic;
+  color: #666;
+  text-align: center;
+}
+
+/* Scroll gallery */
+.scroll-gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 20px 10px;
+  margin: 25px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #FF80AB #FFF5F9;
+}
+
+.scroll-gallery::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-gallery::-webkit-scrollbar-track {
+  background: #FFF5F9;
+  border-radius: 10px;
+}
+
+.scroll-gallery::-webkit-scrollbar-thumb {
+  background: #FF80AB; border-radius: 10px;
+}
+
+.scroll-item {
+  flex: 0 0 auto;
+  width: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 2px solid #FFE6EF;
+}
+
+.scroll-item img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Video */
+.video-container {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 25px 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid #FF80AB;
+}
+
+.video-container video {
+  width: 100%;
+  display: block;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.video-container:hover .video-overlay {
+  opacity: 1;
+}
+
+.video-caption {
+  text-align: center;
+  font-style: italic;
+  color: #666;
+  margin-top: 10px;
+}
+
+/* Form góp ý */
+.feedback-form {
+  background: #FFF5F9;
+  border-radius: 10px;
+  padding: 25px;
+  margin-top: 25px;
+  border: 2px solid #FFE6EF;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-weight: 500;
+}
+
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #FFE6EF;
+}
+
+.checkbox-item input {
+  margin-right: 10px;
+}
+
+textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #FFE6EF;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 120px;
+  background: white;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #D81B60;
+}
+
+.btn {
+  background: linear-gradient(to right, #D81B60, #EC407A);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FF80AB;
+}
+
+.btn i {
+  margin-right: 8px;
+}
+
+.btn:hover {
+  background: linear-gradient(to right, #EC407A, #D81B60);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Thông tin liên hệ */
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.contact-card {
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s;
+  border: 2px solid #FFE6EF;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: #FF80AB;
+}
+
+.contact-card i {
+  font-size: 2.5rem;
+  color: #D81B60;
+  margin-bottom: 15px;
+}
+
+.contact-card h4 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Nội dung và ảnh xen kẽ */
+.content-image-section {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 30px 0;
+}
+
+.content-image-section.reverse {
+  flex-direction: row-reverse;
+}
+
+.content-image-section .content {
+  flex: 1;
+}
+
+.content-image-section .image {
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid #FF80AB;
+}
+
+.content-image-section .image img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bản đồ */
+.map-container {
+  width: 100%;
+  height: 400px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 25px 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid #FF80AB;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(to right, #D81B60, #EC407A);
+  color: white;
+  text-align: center;
+  padding: 25px 20px;
+  margin-top: 50px;
+  border-top: 8px double #FF80AB;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.share-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  color: #D81B60;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 2px solid #FF80AB;
+}
+
+.share-btn:hover {
+  transform: scale(1.1);
+  background: #FFE6EF;
+}
+
+.copyright {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  
+  .sidebar {
+    width: 280px;
+  }
+  
+  .toc-links {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  
+  .scroll-item {
+    width: 280px;
+  }
+  
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+  
+  .content-image-section {
+    flex-direction: column;
+  }
+  
+  .content-image-section.reverse {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 15px;
+  }
+  
+  .frame {
+    padding: 20px;
+  }
+  
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  
+  .scroll-item {
+    width: 260px;
+  }
+}
+
+/* Fallback cho ảnh không tải được */
+.image-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FF80AB 0%, #D81B60 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.image-fallback i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+</style>
+</head>
+<body>
+<!-- Trang trí nền -->
+<div class="bg-decoration"></div>
+
+<!-- Menu toggle -->
+<div class="menu-toggle" id="menuToggle">
+  <i class="fas fa-bars"></i>
+</div>
+
+<!-- Sidebar --> <aside class="sidebar" id="sidebar">
+  <h3><i class="fas fa-newspaper"></i> Báo tường</h3>
+  <ul class="sidebar-menu">
+    <li><a href="#baotuong" class="active" onclick="showPage('baotuong')"><i class="fas fa-home"></i> Trang chủ</a></li>
+    <li><a href="#gioithieu" onclick="showPage('gioithieu')"><i class="fas fa-users"></i> Giới thiệu nhóm</a></li>
+    <li><a href="#lienhe" onclick="showPage('lienhe')"><i class="fas fa-address-card"></i> Liên hệ</a></li>
+    <li><a href="#gopy" onclick="showPage('gopy')"><i class="fas fa-comment-dots"></i> Góp ý</a></li>
+  </ul>
+  
+  <h3 style="margin-top: 40px;"><i class="fas fa-link"></i> Chia sẻ</h3>
+  <div style="text-align: center; padding: 15px;">
+    <p style="margin-bottom: 15px; font-size: 0.9rem;">Chia sẻ báo tường này với bạn bè:</p>
+    <div class="share-buttons">
+      <a href="#" class="share-btn" title="Chia sẻ Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="share-btn" title="Chia sẻ Zalo"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="share-btn" title="Sao chép link"><i class="fas fa-link"></i></a>
+    </div>
+  </div>
+</aside>
+
+<!-- Header -->
+<header>
+  <h1>BÁO TƯỜNG ĐIỆN TỬ</h1>
+  <p>Trường PTDTNT tỉnh Lạng Sơn - Nơi ghi dấu những kỷ niệm đẹp của tuổi học trò</p>
+</header>
+
+<!-- Main content -->
+<main class="container">
+  <!-- Trang báo tường -->
+  <section id="baotuong" class="page active">
+    <div class="frame">
+      <div style="text-align: center; margin-bottom: 25px;">
+        <h2 style="color: #D81B60; font-size: 2.2rem; margin-bottom: 10px;"><i class="fas fa-pencil-alt"></i> Lời Ngỏ</h2>
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
+          Báo tường là nơi lưu giữ những kỷ niệm đẹp, những khoảnh khắc đáng nhớ và hoạt động tiêu biểu của thầy trò trường PTDTNT tỉnh Lạng Sơn. 
+          Đây không chỉ là sản phẩm báo chí mà còn là tấm lòng, tình cảm của học sinh dành tặng mái trường thân yêu.
+        </p>
+      </div>
+
+      <!-- Mục lục -->
+      <div class="toc">
+        <h3><i class="fas fa-list"></i> Nội dung báo tường</h3>
+        <div class="toc-links">
+          <a href="#m1"><i class="fas fa-school"></i> 1. Mái trường thân yêu</a>
+          <a href="#m2"><i class="fas fa-trophy"></i> 2. Hoạt động & Thành tích</a>
+          <a href="#m3"><i class="fas fa-home"></i> 3. Đời sống nội trú</a>
+          <a href="#m4"><i class="fas fa-car"></i> 4. An toàn giao thông</a>
+          <a href="#m5"><i class="fas fa-heart"></i> 5. Tri ân thầy cô</a>
+        </div>
+      </div>
+
+      <!-- Mục 1 -->
+      <h2 id="m1" class="section-title"><i class="fas fa-school"></i> 1. Mái trường thân yêu</h2>
+      <p> Mái trường PTDTNT tỉnh Lạng Sơn thân yêu
+Mái trường PTDTNT tỉnh Lạng Sơn không chỉ là nơi chắp cánh cho những ước mơ tuổi trẻ mà còn là ngôi nhà chung ấm áp của biết bao thế hệ học sinh dân tộc nội trú. Dưới mái trường này, chúng em được học tập, rèn luyện trong sự quan tâm tận tình của thầy cô, được sống trong tình bạn chân thành và những kỷ niệm không thể nào quên. Từng hàng cây, từng dãy lớp học đều in dấu bước chân của tuổi học trò hồn nhiên, trong sáng. Dù mai này có đi đâu xa, mái trường PTDTNT tỉnh Lạng Sơn vẫn mãi là nơi lưu giữ những ký ức đẹp đẽ và là điểm tựa vững chắc trên con đường trưởng thành của chúng em.
+      </p>
+      
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="anh1muc1.jpg">
+          <p>Trường PTDTNT tỉnh Lạng Sơn</p>
+        </div>
+        <div class="gallery-item">
+          <img src="anh3muc1.jpg">
+          <p>Học sinh các dân tộc trong trang phục truyền thống</p>
+        </div>
+        <div class="gallery-item">
+          <img src="anh2muc1.jpg">
+          <p>Học sinh trường PTDTNT tỉnh Lạng Sơn</p>
+        </div>
+      </div>
+
+      <!-- Mục 2 -->
+      <h2 id="m2" class="section-title"><i class="fas fa-trophy"></i> 2. Hoạt động & Thành tích</h2>
+      <p>
+        🎶 Hoạt động văn nghệ
+
+ của trường PTDTNT tỉnh Lạng Sơn luôn diễn ra sôi nổi và giàu bản sắc dân tộc. Những tiết mục hát, múa, biểu diễn nhạc cụ truyền thống do chính các em học sinh dàn dựng đã góp phần giữ gìn và phát huy nét đẹp văn hóa các dân tộc trên địa bàn tỉnh. Thông qua các hoạt động văn nghệ, học sinh không chỉ được rèn luyện sự tự tin, năng khiếu nghệ thuật mà còn tăng cường tinh thần đoàn kết, gắn bó trong tập thể nhà trường.
+      </p>
+      
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="anh1muc2.jpg">
+        
+        </div>
+        <div class="gallery-item">
+          <img src="anh2muc2.jpg">
+          
+        </div>
+        <div class="gallery-item">
+          <img src="anh3muc2.jpg">
+          
+        </div>
+      </div>
+          <p> 📚 Thành tích học sinh giỏi
+
+trong nhiều năm qua, trường PTDTNT tỉnh Lạng Sơn luôn đạt được những kết quả đáng tự hào trong công tác bồi dưỡng học sinh giỏi. Nhiều học sinh đã đạt giải cao trong các kỳ thi học sinh giỏi cấp tỉnh ở nhiều môn học khác nhau. Những thành tích đó là minh chứng cho sự nỗ lực không ngừng của thầy và trò, đồng thời khẳng định chất lượng giáo dục và uy tín của nhà trường.
+        </p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="thanhtich.jpg">
+        
+        </div>
+        <div class="gallery-item">
+          <img src="hsg1.jpg">
+          
+        </div> <div class="gallery-item">
+          <img src="thanhtich2.jpg">
+          
+        </div>
+      </div>
+          <p>⚽ Hoạt động thể thao song song với việc học tập, nhà trường đặc biệt chú trọng đến các hoạt động thể dục thể thao nhằm rèn luyện sức khỏe và tinh thần cho học sinh. Các giải bóng đá, bóng chuyền, cầu lông, điền kinh được tổ chức thường xuyên, tạo sân chơi lành mạnh và bổ ích. Thông qua hoạt động thể thao, học sinh không chỉ nâng cao thể lực mà còn hình thành tinh thần kỷ luật, ý chí vượt khó và lối sống tích cực.
+        </p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="thethao1.jpg">
+        
+        </div>
+        <div class="gallery-item">
+          <img src="thethao2.jpg">
+          
+        </div>
+        <div class="gallery-item">
+          <img src="thethao3.jpg">
+          
+        </div>
+      </div>   
+      <!-- Mục 3 -->
+      <h2 id="m3" class="section-title"><i class="fas fa-home"></i> 3. Đời sống nội trú</h2>
+      <p>
+        Đời sống nội trú tại trường PTDTNT tỉnh Lạng Sơn là một phần không thể thiếu trong hành trình trưởng thành của mỗi học sinh. Dưới mái trường chung, chúng em không chỉ được học tập mà còn được sinh hoạt, rèn luyện trong môi trường nề nếp, kỷ luật nhưng chan chứa tình yêu thương. Từ những bữa ăn tập thể, giờ tự học buổi tối đến những hoạt động sinh hoạt chung, tất cả đều góp phần hình thành lối sống tự lập, trách nhiệm và tinh thần đoàn kết.
+
+Khu nội trú khang trang, sạch sẽ cùng sự quan tâm sát sao của thầy cô quản sinh giúp học sinh yên tâm học tập và sinh hoạt. Đặc biệt, đời sống nội trú còn là nơi gắn kết học sinh các dân tộc anh em, giúp chúng em hiểu nhau hơn, tôn trọng sự khác biệt và cùng nhau chia sẻ niềm vui, khó khăn trong học tập cũng như cuộc sống. Những kỷ niệm nơi khu nội trú sẽ mãi là hành trang quý giá theo chúng em trên chặng đường phía trước.
+      </p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="doisong1.jpg">
+        
+        </div>
+        <div class="gallery-item">
+          <img src="doisong2.jpg">
+          
+        </div>
+        <div class="gallery-item">
+          <img src="buaan.jpg">
+          
+        </div>
+      </div>   
+      
+
+      <!-- Mục 4 -->
+      <h2 id="m4" class="section-title"><i class="fas fa-car"></i> 4. An toàn giao thông</h2>
+      <p> An toàn giao thông là vấn đề có ý nghĩa đặc biệt quan trọng đối với mỗi cá nhân và toàn xã hội. Việc chấp hành nghiêm chỉnh luật giao thông như đội mũ bảo hiểm khi đi xe máy, không phóng nhanh vượt ẩu, không sử dụng rượu bia khi tham gia giao thông là những hành động thiết thực nhằm bảo vệ tính mạng của bản thân và người xung quanh. Đối với học sinh, việc nâng cao ý thức tham gia giao thông an toàn không chỉ thể hiện văn hóa ứng xử mà còn góp phần xây dựng môi trường giao thông văn minh, an toàn.
+      </p>
+      
+       <div class="gallery" style="display: flex; gap: 20px;">
+    <div class="gallery-item" style="flex: 1;">
+        <img src="gt.jpg" style="width: 100%; height: 220px; object-fit: cover;">
+    </div>
+
+    <div class="gallery-item" style="flex: 1;">
+        <img src="gt1.jpg" style="width: 100%; height: 220px; object-fit: cover;">
+    </div>
+</div>
+
+     <p>
+     Mỗi học sinh Trường PTDTNT tỉnh Lạng Sơn cần tự giác chấp hành các quy định về an toàn giao thông, đồng thời tích cực tuyên truyền, nhắc nhở người thân và bạn bè cùng thực hiện. Hãy bắt đầu từ những việc làm nhỏ nhất như đi đúng phần đường, làn đường, tuân thủ tín hiệu đèn giao thông, nhường nhịn và cư xử văn minh khi tham gia giao thông. Khi mỗi người đều có ý thức và trách nhiệm, tai nạn giao thông sẽ được hạn chế, qua đó góp phần mang lại sự bình yên, hạnh phúc cho mỗi gia đình và cho toàn xã hội. </p>
+
+     <div class="video-container" style="display: flex; justify-content: center;">
+    <video controls style="width: 100%; max-width: 800px; height: auto;">
+        <source src="video.mp4" type="video/mp4">
+        Trình duyệt của bạn không hỗ trợ video.
+    </video>
+</div>
+
+
+      <!-- Mục 5 -->
+      <h2 id="m5" class="section-title"><i class="fas fa-heart"></i> 5. Tri ân thầy cô</h2>
+      <p>
+        Trong hành trình trưởng thành của chúng em, thầy cô và mái trường PTDTNT tỉnh Lạng Sơn luôn là điểm tựa vững chắc, chắp cánh cho những ước mơ tuổi trẻ. Chúng em xin gửi lời tri ân sâu sắc tới các thầy cô – những người đã tận tâm dìu dắt, truyền đạt tri thức và dạy cho chúng em những bài học làm người quý giá. Sự yêu thương, kiên nhẫn và trách nhiệm của thầy cô sẽ mãi là hành trang theo chúng em trên mọi chặng đường phía trước.
+
+Chúng em cũng xin bày tỏ lòng biết ơn tới nhà trường, các cô chú cán bộ, nhân viên đã luôn quan tâm, chăm lo đời sống học tập và sinh hoạt của học sinh nội trú. Dù mai này có đi đâu, làm gì, những kỷ niệm dưới mái trường PTDTNT tỉnh Lạng Sơn sẽ luôn khắc sâu trong tim, nhắc nhở chúng em sống tốt hơn, học tập tốt hơn để xứng đáng với sự tin yêu và kỳ vọng của thầy cô, nhà trường và gia đình.
+      </p>
+             <div class="gallery">
+        <div class="gallery-item">
+          <img src="gv.jpg"> </div>
+        <div class="gallery-item">
+          <img src="chaoco.jpg">
+          
+        </div>
+        <div class="gallery-item">
+          <img src="nhagiao.jpg">
+          
+        </div>
+      </div> 
+
+  </section>
+
+  <!-- Trang giới thiệu -->
+  <section id="gioithieu" class="page">
+    <div class="frame">
+      <h2 class="section-title"><i class="fas fa-users"></i> Giới thiệu nhóm thực hiện</h2>
+      
+      <!-- Nội dung và ảnh xen kẽ 1 -->
+      <div class="content-image-section">
+        <div class="content">
+          <h3 style="color: #D81B60; margin-bottom: 20px;">Về nhóm thực hiện</h3>
+          <p>
+            TÔ THỊ SÁNG👁️🫦👁️
+             TRIỆU THỊ TUYẾT NHUNG 🧸
+          </p>
+        </div>
+        <div class="image">
+          <img src="gioithieu.jpg">
+        </div>
+      </div>
+      
+      <!-- Nội dung và ảnh xen kẽ 2 -->
+      <div class="content-image-section reverse">
+        <div class="content">
+          <h3 style="color: #D81B60; margin-bottom: 15px;">Quá trình thực hiện</h3>
+          <p>
+            Để có được báo tường điện tử hoàn chỉnh như hôm nay, nhóm chúng em đã trải qua nhiều giai đoạn: 
+            từ việc lên ý tưởng, phân công nhiệm vụ, sưu tầm tư liệu, chụp ảnh, viết bài, cho đến thiết kế và lập trình.
+          </p>
+          <p>
+            Chúng em đã cùng nhau thảo luận, chỉnh sửa và hoàn thiện từng chi tiết. 
+            Mỗi thành viên đều đóng góp công sức và tâm huyết để tạo nên sản phẩm này.
+          </p>
+        </div>
+        <div class="image">
+          <img src="baitap.jpg">
+        </div>
+      </div>
+      
+      <!-- Thêm phần bản đồ vị trí trường -->
+      <h3 style="color: #D81B60; margin: 40px 0 20px; text-align: center;"><i class="fas fa-map-marked-alt"></i> Vị trí trường PTDTNT tỉnh Lạng Sơn</h3>
+      <div class="map-container">
+        <!-- Bản đồ Google Maps -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3695.015965562912!2d106.76149807502962!3d21.857099964679716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31453e1020689efd%3A0xcfcdc9f809febe64!2zVHLGsOG7nW5nIFBUIERUIE5UIFThuqFuZyBM4bqhbmcgU8ahbiAtIFRQLiBM4bqhbmcgU8ahbiwgVmnhu4d0IE5hbQ!5e1!3m2!1svi!2s!4v1711700000000!5m2!1svi!2s" 
+          width="100%" 
+          height="400" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <p style="text-align: center; margin-top: 15px; font-style: italic; color: #666;">
+        Trường PTDTNT tỉnh Lạng Sơn tọa lạc tại số 32 Hoàng Đình Kinh, phường Đông Kinh, thành phố Lạng Sơn
+      </p>
+    </div>
+  </section>
+
+  <!-- Trang liên hệ -->
+  <section id="lienhe" class="page">
+    <div class="frame"> <h2 class="section-title"><i class="fas fa-address-card"></i> Liên hệ với chúng tôi</h2>
+      <p>
+        Mọi thông tin liên hệ về báo tường hoặc đóng góp ý kiến, xin vui lòng liên hệ qua các kênh sau:
+      </p>
+      
+      <div class="contact-info">
+        <div class="contact-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h4>Địa chỉ</h4>
+          <p>32 Hoàng Đình Kinh, Phường Đông Kinh, TP Lạng Sơn, Tỉnh Lạng Sơn</p>
+        </div>
+        
+        <div class="contact-card">
+          <i class="fas fa-phone-alt"></i>
+          <h4>Điện thoại</h4>
+          <p>(0205) 3.812.345</p>
+          <p>09xxxxxxx (Nhung,Sáng)</p>
+        </div>
+        
+        <div class="contact-card">
+          <i class="fas fa-envelope"></i>
+          <h4>Email</h4>
+          <p>baotuong@ptdtntlangson.edu.vn</p>
+          <p>ptdtntlangson@gmail.com</p>
+        </div>
+        
+        <div class="contact-card">
+          <i class="fab fa-facebook"></i>
+          <h4>Facebook</h4>
+          <p><a href="https://www.facebook.com/ptdtntlangson" target="_blank" style="color: #D81B60; text-decoration: none;">fb.com/ptdtntlangson</a></p>
+          <p>Theo dõi để cập nhật thông tin mới nhất</p>
+        </div>
+      </div>
+      
+      <div style="margin-top: 30px; text-align: center;">
+        <h3 style="color: #D81B60; margin-bottom: 15px;"><i class="fas fa-map-marked-alt"></i> Bản đồ trường</h3>
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3695.015965562912!2d106.76149807502962!3d21.857099964679716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31453e1020689efd%3A0xcfcdc9f809febe64!2zVHLGsOG7nW5nIFBUIERUIE5UIFThuqFuZyBM4bqhbmcgU8ahbiAtIFRQLiBM4bqhbmcgU8ahbiwgVmnhu4d0IE5hbQ!5e1!3m2!1svi!2s!4v1711700000000!5m2!1svi!2s" 
+            width="100%" 
+            height="400" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trang góp ý -->
+  <section id="gopy" class="page">
+    <div class="frame">
+      <h2 class="section-title"><i class="fas fa-comment-dots"></i> Góp ý cho báo tường</h2>
+      <p>
+        Để báo tường ngày càng hoàn thiện hơn, chúng em rất mong nhận được những ý kiến đóng góp quý báu từ thầy cô và các bạn.
+        Xin vui lòng cho biết cảm nhận của bạn về báo tường điện tử của chúng em.
+      </p>
+      
+      <div class="feedback-form">
+        <h3 style="color: #D81B60; margin-bottom: 20px;">Đánh giá của bạn</h3>
+        
+        <div class="form-group">
+          <label>Bạn cảm thấy thế nào về báo tường này?</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item"> <input type="checkbox" id="opt1">
+              <label for="opt1">Nội dung đầy đủ, ý nghĩa</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="opt2">
+              <label for="opt2">Hình ảnh đẹp, phù hợp</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="opt3">
+              <label for="opt3">Bố cục rõ ràng, dễ theo dõi</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="opt4">
+              <label for="opt4">Thiết kế đẹp mắt, chuyên nghiệp</label>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Ý kiến khác của bạn:</label>
+          <textarea id="message" placeholder="Xin vui lòng nhập ý kiến đóng góp của bạn tại đây..."></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email của bạn (nếu muốn nhận phản hồi):</label>
+          <input type="email" id="email" placeholder="example@gmail.com" style="width: 100%; padding: 12px 15px; border: 1px solid #FFE6EF; border-radius: 8px; font-family: inherit; background: white;">
+        </div>
+        
+        <button class="btn" onclick="submitFeedback()">
+          <i class="fas fa-paper-plane"></i> Gửi góp ý
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <h3 style="margin-bottom: 15px;">BÁO TƯỜNG ĐIỆN TỬ</h3>
+    <p>Trường Phổ thông Dân tộc Nội trú tỉnh Lạng Sơn</p>
+    
+    <div class="share-buttons">
+      <a href="#" class="share-btn" title="Chia sẻ Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="share-btn" title="Chia sẻ Zalo"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="share-btn" title="Sao chép link" id="copyLinkBtn"><i class="fas fa-link"></i></a>
+      <a href="#" class="share-btn" title="Tải về"><i class="fas fa-download"></i></a>
+    </div>
+    
+    <div class="copyright">
+      <p>© 2023 - Báo tường điện tử PTDTNT tỉnh Lạng Sơn. Mọi quyền được bảo lưu.</p>
+      <p>Thiết kế bởi nhóm học sinh trường PTDTNT tỉnh Lạng Sơn</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Menu toggle
+const menuToggle = document.getElementById('menuToggle');
+const sidebar = document.getElementById('sidebar');
+
+menuToggle.addEventListener('click', function() {
+  sidebar.classList.toggle('active');
+});
+
+// Đóng menu khi click bên ngoài
+document.addEventListener('click', function(event) {
+  if (!sidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+    sidebar.classList.remove('active');
+  }
+});
+
+// Chuyển trang
+function showPage(pageId) {
+  // Ẩn tất cả các trang
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  }); // Hiện trang được chọn
+  document.getElementById(pageId).classList.add('active');
+  
+  // Cập nhật menu active
+  document.querySelectorAll('.sidebar-menu a').forEach(link => {
+    link.classList.remove('active');
+  });
+  
+  event.target.classList.add('active');
+  
+  // Đóng menu trên mobile
+  if (window.innerWidth < 768) {
+    sidebar.classList.remove('active');
+  }
+}
+
+// Sao chép link
+document.getElementById('copyLinkBtn').addEventListener('click', function(e) {
+  e.preventDefault();
+  const currentUrl = window.location.href;
+  
+  navigator.clipboard.writeText(currentUrl).then(() => {
+    alert('Đã sao chép link báo tường vào clipboard!');
+  });
+});
+
+// Gửi góp ý
+function submitFeedback() {
+  const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+  const message = document.getElementById('message').value;
+  
+  if (checkedBoxes.length === 0 && message.trim() === '') {
+    alert('Vui lòng chọn ít nhất một đánh giá hoặc nhập ý kiến của bạn!');
+    return;
+  }
+  
+  alert('Cảm ơn bạn đã góp ý cho báo tường của chúng em!');
+  
+  // Reset form
+  document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+    checkbox.checked = false;
+  });
+  document.getElementById('message').value = '';
+  document.getElementById('email').value = '';
+}
+
+// Tự động cuộn mượt khi click vào link trong mục lục
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const targetId = this.getAttribute('href');
+    if (targetId.startsWith('#')) {
+      e.preventDefault();
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 100,
+          behavior: 'smooth'
+        });
+      }
+    }
+  });
+});
+
+// Hiệu ứng khi cuộn trang
+window.addEventListener('scroll', function() {
+  const scrollPosition = window.scrollY;
+  
+  // Hiệu ứng cho menu
+  if (scrollPosition > 100) {
+    menuToggle.style.transform = 'scale(0.95)';
+  } else {
+    menuToggle.style.transform = 'scale(1)';
+  }
+});
+
+// Fallback cho ảnh không tải được
+document.addEventListener('DOMContentLoaded', function() {
+  const images = document.querySelectorAll('img');
+  
+  images.forEach(img => {
+    img.addEventListener('error', function() {
+      // Tạo fallback SVG
+      const fallbackSVG = `<div class="image-fallback">
+        <i class="fas fa-image"></i>
+        <p>${this.alt || 'Hình ảnh'}</p>
+        <p>Trường PTDTNT tỉnh Lạng Sơn</p>
+      </div>`;
+      
+      // Thay thế ảnh bằng fallback
+      const parent = this.parentElement;
+      if (parent.classList.contains('gallery-item') || 
+          parent.classList.contains('scroll-item') || 
+          parent.classList.contains('image')) {
+        parent.innerHTML = fallbackSVG;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
+```
+
